@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>另一个我，正在另一个宇宙 — 腾讯元宝 MBTI多元宇宙</title>
+<style>
+/* =============================================
+   MBTI MULTIVERSE H5 — COSMIC BLUE EDITION
+   深蓝宇宙 · 磨砂金属 · 蓝色辐射光晕
+   ============================================= */
+:root{
+  /* -- 银灰白底色 -- */
+  --bg-deep:#dfe0ea;
+  --bg-mid:#e4e4ee;
+  --bg-blue:#eaeaf4;
+
+  /* -- 淡蓝高光辐射（浅色系） -- */
+  --glow-1:rgba(120,170,230,0.3);
+  --glow-2:rgba(140,185,240,0.22);
+  --glow-3:rgba(100,160,220,0.18);
+  --glow-4:rgba(160,200,245,0.2);
+  --glow-haze:rgba(130,175,235,0.12);
+
+  /* -- 浅毛玻璃 -- */
+  --glass:rgba(255,255,255,0.55);
+  --glass-border:rgba(255,255,255,0.5);
+  --glass-light:rgba(140,185,240,0.06);
+  --glass-strong:rgba(255,255,255,0.75);
+
+  /* -- 深色文字（浅底深字） -- */
+  --t-white:#1a1e2e;
+  --t-body:rgba(40,48,70,0.8);
+  --t-muted:rgba(100,110,135,0.5);
+  --t-silver:rgba(80,90,120,0.6);
+
+  /* -- 银色按钮（蓝调冷银） -- */
+  --chrome-btn:linear-gradient(135deg,#b8c8dc 0%,#dce4f0 25%,#c8d4e6 50%,#a8bcd4 75%,#d0dcee 100%);
+  --chrome-btn-dark:linear-gradient(135deg,#3a4258 0%,#505a72 40%,#3a4258 100%);
+
+  /* -- 蓝调高光色 -- */
+  --accent-blue:#5a9ed6;
+  --accent-cyan:#4ab8d8;
+  --accent-violet:#7c6cbf;
+  --accent-gold:#b89840;
+
+  /* -- 浅底阴影 -- */
+  --sh-sm:0 2px 8px rgba(60,80,120,0.06);
+  --sh-md:0 4px 16px rgba(60,80,120,0.08);
+  --sh-lg:0 8px 32px rgba(60,80,120,0.1);
+  --sh-glow:0 2px 12px rgba(100,160,230,0.1),0 0 0 0.5px rgba(255,255,255,0.5) inset;
+
+  --r-sm:8px;--r-md:14px;--r-lg:22px;--r-xl:30px;
+  --font:-apple-system,'PingFang SC','SF Pro Display','Helvetica Neue','Noto Sans SC',sans-serif;
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font);background:#d8dae6;
+  color:var(--t-white);overflow-x:hidden;min-height:100vh;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+button{font-family:inherit;cursor:pointer;border:none;outline:none;background:none}
+img{display:block;max-width:100%}
+
+/* =============================================
+   PHONE FRAME + COSMIC BLUE BACKGROUND
+   ============================================= */
+.phone-frame{
+  position:relative;width:390px;min-height:100vh;
+  margin:0 auto;overflow:hidden;
+  /* 银灰白底色渐变 */
+  background:linear-gradient(175deg,
+    #e8e8f2 0%, #dfe0ec 18%, #e4e4f0 35%,
+    #dcdce8 55%, #e6e6f0 75%, #f0f0f6 100%);
+}
+
+/* 淡蓝色辐射光晕 —— 浅底上泛着蓝光 */
+.phone-frame::before{
+  content:'';position:absolute;top:0;left:0;width:100%;height:100%;
+  pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 65% 45% at 12% 8%, rgba(120,175,240,0.35), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 88% 22%, rgba(140,190,245,0.25), transparent 50%),
+    radial-gradient(ellipse 55% 50% at 25% 50%, rgba(110,165,230,0.2), transparent 55%),
+    radial-gradient(ellipse 60% 45% at 80% 65%, rgba(130,180,240,0.22), transparent 50%),
+    radial-gradient(ellipse 45% 55% at 50% 88%, rgba(120,170,235,0.25), transparent 55%),
+    radial-gradient(ellipse 35% 30% at 60% 35%, rgba(150,200,248,0.15), transparent 50%);
+}
+
+/* 右侧竖向光条 —— 浅蓝高光 */
+.phone-frame::after{
+  content:'';position:absolute;top:0;right:0;width:80px;height:100%;
+  pointer-events:none;z-index:0;
+  background:linear-gradient(180deg,
+    transparent 0%, rgba(140,190,245,0.06) 20%,
+    rgba(160,205,250,0.1) 45%, rgba(140,190,245,0.06) 70%,
+    transparent 100%);
+}
+
+/* 噪点纹理层 */
+.noise-layer{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  pointer-events:none;z-index:9999;opacity:0.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media(min-width:768px){
+  body{
+    background:linear-gradient(160deg,#d0d2e0 0%,#c8cad8 50%,#d4d6e4 100%);
+    display:flex;align-items:flex-start;justify-content:center;padding:24px 0;
+  }
+  .phone-frame{
+    min-height:844px;height:844px;border-radius:44px;
+    border:1px solid rgba(255,255,255,0.5);
+    box-shadow:
+      0 0 60px rgba(100,160,230,0.12),
+      0 20px 60px rgba(60,80,120,0.1),
+      0 0 0 0.5px rgba(255,255,255,0.4) inset;
+    overflow-y:auto;scrollbar-width:none;
+  }
+  .phone-frame::-webkit-scrollbar{display:none}
+}
+@media(max-width:767px){.phone-frame{width:100%}}
+
+/* === SCREEN SYSTEM === */
+.screen{
+  display:none;position:relative;min-height:100vh;
+  padding:0 20px;z-index:1;
+  flex-direction:column;align-items:center;justify-content:center;
+}
+.screen.active{display:flex;animation:screenIn 0.5s cubic-bezier(.16,1,.3,1)}
+@keyframes screenIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* === SHARED COMPONENTS === */
+.screen-title{
+  font-size:24px;font-weight:800;letter-spacing:-0.5px;
+  text-align:center;color:var(--t-white);margin-bottom:6px;
+}
+.screen-subtitle{
+  font-size:13px;color:var(--t-body);text-align:center;
+  margin-bottom:28px;line-height:1.7;letter-spacing:0.2px;
+}
+
+/* 浅毛玻璃卡片 */
+.card{
+  background:var(--glass);
+  backdrop-filter:blur(24px) saturate(1.2);
+  -webkit-backdrop-filter:blur(24px) saturate(1.2);
+  border:0.5px solid var(--glass-border);
+  border-radius:var(--r-lg);
+  box-shadow:var(--sh-glow);
+}
+
+/* 银色金属按钮（冷调蓝银） */
+.btn-chrome{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:15px 40px;border-radius:50px;
+  background:var(--chrome-btn);
+  color:#2a3040;font-size:14px;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;
+  box-shadow:0 2px 10px rgba(100,160,230,0.12),0 0 0 0.5px rgba(255,255,255,0.4) inset,0 1px 0 rgba(255,255,255,0.5) inset;
+  transition:all 0.3s;position:relative;overflow:hidden;
+}
+.btn-chrome:active{transform:scale(0.96)}
+.btn-chrome::after{
+  content:'';position:absolute;top:0;left:-120%;width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.35),transparent);
+  animation:chromeShine 4s ease-in-out infinite;
+}
+@keyframes chromeShine{0%,100%{left:-120%}50%{left:160%}}
+
+/* 深色按钮 */
+.btn-dark{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:16px 44px;border-radius:50px;
+  background:var(--chrome-btn-dark);
+  color:#f0f2f8;font-size:14px;font-weight:700;
+  letter-spacing:1px;
+  box-shadow:0 4px 16px rgba(60,80,120,0.18),0 0 0 0.5px rgba(255,255,255,0.08) inset;
+  transition:all 0.3s;position:relative;overflow:hidden;
+}
+.btn-dark:active{transform:scale(0.96)}
+.btn-dark::after{
+  content:'';position:absolute;top:0;left:-120%;width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.12),transparent);
+  animation:chromeShine 4s ease-in-out infinite;
+}
+
+/* 玻璃按钮 */
+.btn-glass{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:13px 28px;border-radius:50px;
+  background:rgba(255,255,255,0.45);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:0.5px solid rgba(255,255,255,0.5);
+  color:var(--t-body);font-size:13px;font-weight:600;
+  letter-spacing:0.5px;transition:all 0.25s;
+}
+.btn-glass:active{transform:scale(0.96);background:rgba(255,255,255,0.6)}
+
+/* 银色分割线 */
+.silver-line{
+  width:100%;height:0.5px;
+  background:linear-gradient(90deg,transparent,rgba(80,140,220,0.25),transparent);
+  margin:20px 0;
+}
+
+/* 返回 */
+.back-btn{
+  position:absolute;top:16px;left:4px;
+  padding:8px 14px;border-radius:20px;
+  color:var(--t-muted);font-size:12px;font-weight:600;
+  background:rgba(255,255,255,0.4);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border:0.5px solid rgba(255,255,255,0.45);
+  transition:all 0.2s;
+}
+.back-btn:active{background:rgba(255,255,255,0.6)}
+
+/* === SPLASH === */
+#splash{text-align:center;padding:40px 20px}
+.splash-hero{
+  width:200px;height:260px;margin:0 auto 20px;
+  border-radius:var(--r-xl);overflow:hidden;
+  box-shadow:0 8px 40px rgba(60,80,120,0.15),0 0 24px rgba(120,175,240,0.08);
+  position:relative;
+  border:0.5px solid rgba(80,140,220,0.15);
+}
+.splash-hero img{width:100%;height:100%;object-fit:cover}
+.splash-hero::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 35%,rgba(230,230,242,0.8));
+}
+.splash-signal{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 16px;border-radius:20px;
+  font-size:10px;font-weight:700;letter-spacing:2px;
+  color:var(--accent-cyan);
+  background:rgba(80,200,232,0.08);
+  border:0.5px solid rgba(80,200,232,0.15);
+  margin-bottom:18px;
+  animation:signalPulse 2.5s ease-in-out infinite;
+}
+@keyframes signalPulse{0%,100%{opacity:1}50%{opacity:0.35}}
+.splash-title{
+  font-size:32px;font-weight:800;line-height:1.3;
+  letter-spacing:-0.8px;margin-bottom:14px;color:var(--t-white);
+}
+.splash-desc{
+  font-size:14px;color:var(--t-body);line-height:1.8;
+  max-width:280px;margin:0 auto 6px;
+}
+.splash-hint{font-size:12px;color:var(--t-muted);margin-bottom:32px}
+.splash-brand{
+  font-size:10px;color:var(--t-muted);margin-top:28px;
+  letter-spacing:2px;text-transform:uppercase;font-weight:600;
+}
+.splash-brand span{color:var(--t-white)}
+
+/* === MBTI SELECT === */
+#mbtiSelect{padding:40px 20px;justify-content:flex-start}
+.hero-strip{
+  width:100%;display:flex;gap:8px;margin-bottom:18px;
+  overflow-x:auto;padding-bottom:6px;scrollbar-width:none;
+}
+.hero-strip::-webkit-scrollbar{display:none}
+.hero-chip{
+  flex-shrink:0;width:80px;height:108px;
+  border-radius:var(--r-md);overflow:hidden;
+  box-shadow:var(--sh-md);
+  border:0.5px solid rgba(80,140,220,0.12);
+  position:relative;cursor:pointer;
+  transition:all 0.3s cubic-bezier(.16,1,.3,1);
+}
+.hero-chip img{width:100%;height:100%;object-fit:cover}
+.hero-chip .chip-label{
+  position:absolute;bottom:0;left:0;width:100%;
+  padding:5px 0;text-align:center;
+  background:linear-gradient(0deg,rgba(30,35,50,0.75),transparent);
+  font-size:10px;font-weight:700;color:var(--t-white);letter-spacing:1.5px;
+}
+.hero-chip.selected{
+  transform:scale(1.05);
+  box-shadow:0 0 0 2px var(--accent-blue),0 6px 24px rgba(100,160,230,0.15);
+}
+.mbti-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:6px;width:100%;margin-bottom:18px;
+}
+.mbti-cell{
+  padding:14px 2px;border-radius:var(--r-sm);
+  background:rgba(255,255,255,0.45);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:0.5px solid rgba(255,255,255,0.5);
+  color:var(--t-white);font-size:13px;font-weight:700;
+  letter-spacing:0.5px;text-align:center;
+  transition:all 0.25s;
+}
+.mbti-cell:active{transform:scale(0.94)}
+.mbti-cell.selected{
+  background:linear-gradient(135deg,rgba(90,140,210,0.2),rgba(80,130,200,0.15));
+  border-color:rgba(90,158,214,0.35);
+  box-shadow:0 0 12px rgba(90,158,214,0.12);
+}
+.mbti-cell .cell-sub{
+  display:block;font-size:8px;font-weight:500;
+  color:var(--t-muted);margin-top:3px;letter-spacing:0;
+}
+.mbti-cell.selected .cell-sub{color:rgba(200,220,245,0.5)}
+.mbti-link{width:100%;text-align:center;margin-bottom:18px}
+.mbti-link-btn{
+  font-size:12px;font-weight:600;color:var(--accent-cyan);
+  padding:10px 20px;border-radius:20px;
+  background:rgba(80,200,232,0.06);
+  border:0.5px solid rgba(80,200,232,0.1);
+  letter-spacing:0.3px;transition:background 0.2s;
+}
+.mbti-link-btn:active{background:rgba(80,200,232,0.12)}
+
+/* === MINI QUIZ === */
+#miniQuiz{padding:50px 20px;justify-content:flex-start}
+.mini-bar{display:flex;gap:8px;margin-bottom:28px;justify-content:center}
+.mini-bar span{
+  width:36px;height:3px;border-radius:2px;
+  background:rgba(140,170,210,0.2);transition:all 0.3s;
+}
+.mini-bar .on{background:var(--accent-blue)}
+.mini-bar .done{background:var(--accent-violet)}
+.quiz-q{
+  font-size:19px;font-weight:700;text-align:center;
+  margin-bottom:28px;line-height:1.5;
+  color:var(--t-white);letter-spacing:-0.3px;
+}
+.quiz-opts{width:100%;display:flex;flex-direction:column;gap:10px}
+.quiz-opt{
+  width:100%;padding:18px 20px;border-radius:var(--r-md);
+  background:rgba(255,255,255,0.5);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:0.5px solid rgba(255,255,255,0.5);
+  color:var(--t-body);font-size:14px;text-align:left;
+  transition:all 0.25s;line-height:1.5;font-weight:500;
+}
+.quiz-opt:active{transform:scale(0.98)}
+.quiz-opt.selected{
+  background:linear-gradient(135deg,rgba(90,140,210,0.18),rgba(80,130,200,0.12));
+  border-color:rgba(90,158,214,0.3);color:var(--t-white);
+}
+
+/* === TEST QUESTIONS === */
+#testQuestion{padding:40px 20px;justify-content:flex-start}
+.test-bar{width:100%;display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.bar-track{flex:1;height:3px;border-radius:2px;background:rgba(140,170,210,0.15);overflow:hidden}
+.bar-fill{
+  height:100%;border-radius:2px;
+  background:linear-gradient(90deg,var(--accent-blue),var(--accent-cyan));
+  transition:width 0.4s ease;
+}
+.bar-num{font-size:11px;color:var(--t-muted);font-weight:700;letter-spacing:1px}
+.q-category{
+  font-size:10px;color:var(--accent-cyan);letter-spacing:2.5px;
+  text-align:center;margin-bottom:10px;font-weight:700;text-transform:uppercase;
+}
+.q-text{
+  font-size:20px;font-weight:700;text-align:center;
+  margin-bottom:28px;line-height:1.45;
+  color:var(--t-white);letter-spacing:-0.3px;
+}
+.q-opts{width:100%;display:flex;flex-direction:column;gap:8px}
+.q-opt{
+  width:100%;padding:15px 16px;border-radius:var(--r-md);
+  background:rgba(255,255,255,0.45);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:0.5px solid rgba(255,255,255,0.5);
+  color:var(--t-body);font-size:13px;text-align:left;
+  transition:all 0.25s;line-height:1.6;
+  display:flex;align-items:center;gap:12px;font-weight:500;
+}
+.q-opt:active{transform:scale(0.98)}
+.q-opt.selected{
+  background:linear-gradient(135deg,rgba(90,140,210,0.18),rgba(80,130,200,0.12));
+  border-color:rgba(90,158,214,0.3);color:var(--t-white);
+}
+.q-icon{
+  width:36px;height:36px;border-radius:10px;
+  background:rgba(255,255,255,0.4);
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;flex-shrink:0;
+}
+.q-opt.selected .q-icon{background:rgba(90,158,214,0.12)}
+
+/* === LOADING === */
+#loading{text-align:center}
+.load-frames{display:flex;gap:10px;justify-content:center;margin-bottom:36px}
+.load-frame{
+  width:68px;height:90px;border-radius:var(--r-md);
+  overflow:hidden;opacity:0;
+  box-shadow:var(--sh-md);
+  border:0.5px solid rgba(80,140,220,0.12);
+  animation:frameIn 0.5s cubic-bezier(.16,1,.3,1) forwards;
+}
+.load-frame:nth-child(1){animation-delay:0.15s}
+.load-frame:nth-child(2){animation-delay:0.5s}
+.load-frame:nth-child(3){animation-delay:0.85s}
+@keyframes frameIn{from{opacity:0;transform:scale(0.9) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.load-frame img{width:100%;height:100%;object-fit:cover}
+.load-frame.lit{box-shadow:0 0 0 2px var(--accent-blue),0 0 16px rgba(100,160,230,0.15)}
+.load-text{
+  font-size:14px;color:var(--t-body);margin-bottom:14px;
+  min-height:22px;transition:opacity 0.3s;font-weight:500;
+}
+.load-dots{display:flex;gap:5px;justify-content:center}
+.load-dots span{
+  width:5px;height:5px;border-radius:50%;
+  background:rgba(80,140,220,0.35);
+  animation:dotBounce 1.4s ease-in-out infinite;
+}
+.load-dots span:nth-child(2){animation-delay:0.15s}
+.load-dots span:nth-child(3){animation-delay:0.3s}
+@keyframes dotBounce{0%,80%,100%{transform:scale(0.4);opacity:0.25}40%{transform:scale(1);opacity:1}}
+.load-pct{
+  font-size:54px;font-weight:800;margin-top:18px;
+  color:var(--t-white);font-variant-numeric:tabular-nums;
+}
+
+/* === RESULT === */
+#result{padding:28px 20px 40px;justify-content:flex-start}
+.r-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 18px;border-radius:20px;
+  background:rgba(255,255,255,0.5);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:0.5px solid rgba(255,255,255,0.5);
+  font-size:12px;color:var(--t-body);margin-bottom:18px;
+  font-weight:500;letter-spacing:0.3px;
+}
+.r-badge strong{
+  font-size:18px;letter-spacing:2px;font-weight:800;color:var(--t-white);
+}
+.r-main{
+  width:100%;border-radius:var(--r-xl);overflow:hidden;
+  box-shadow:var(--sh-lg);
+  border:0.5px solid rgba(255,255,255,0.5);
+  margin-bottom:14px;
+  background:rgba(255,255,255,0.6);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+}
+.r-main-img{
+  width:100%;height:280px;object-fit:cover;
+  border-bottom:0.5px solid rgba(80,140,220,0.1);
+}
+.r-main-body{padding:24px}
+.r-label{
+  font-size:10px;color:var(--accent-cyan);letter-spacing:2.5px;
+  font-weight:700;margin-bottom:6px;text-transform:uppercase;
+}
+.r-universe{
+  font-size:28px;font-weight:800;letter-spacing:-0.5px;
+  margin-bottom:4px;color:var(--t-white);
+}
+.r-identity{
+  font-size:16px;font-weight:600;color:var(--accent-gold);
+  margin-bottom:16px;letter-spacing:0.3px;
+}
+.r-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.r-tag{
+  padding:6px 12px;border-radius:16px;font-size:11px;font-weight:600;
+  color:var(--t-body);letter-spacing:0.3px;
+  background:rgba(255,255,255,0.45);
+  border:0.5px solid rgba(255,255,255,0.5);
+}
+.r-quote{
+  font-size:13px;color:var(--t-body);line-height:1.9;
+  padding:16px;border-radius:var(--r-md);
+  background:rgba(255,255,255,0.35);
+  border-left:2px solid rgba(90,158,214,0.35);
+  font-style:italic;
+}
+.r-subs{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-bottom:14px}
+.r-sub{
+  border-radius:var(--r-lg);padding:16px 12px;text-align:center;
+  background:rgba(255,255,255,0.5);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:0.5px solid rgba(255,255,255,0.5);
+  box-shadow:var(--sh-sm);overflow:hidden;
+}
+.r-sub-img{
+  width:100%;height:88px;border-radius:var(--r-sm);
+  object-fit:cover;margin-bottom:10px;
+  box-shadow:var(--sh-sm);
+}
+.r-sub-label{font-size:9px;letter-spacing:1.5px;font-weight:700;margin-bottom:5px}
+.r-sub-label.hl{color:var(--accent-violet)}
+.r-sub-label.cl{color:var(--accent-cyan)}
+.r-sub-name{font-size:15px;font-weight:700;margin-bottom:2px;color:var(--t-white)}
+.r-sub-id{font-size:11px;color:var(--t-muted)}
+.r-tpl{
+  width:100%;border-radius:var(--r-lg);padding:16px;
+  background:rgba(255,255,255,0.5);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:0.5px solid rgba(255,255,255,0.5);
+  display:flex;align-items:center;gap:14px;margin-bottom:18px;
+}
+.r-tpl-icon{
+  width:44px;height:44px;border-radius:12px;
+  background:var(--chrome-btn);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.r-tpl h4{font-size:13px;font-weight:700;margin-bottom:2px;color:var(--t-white)}
+.r-tpl p{font-size:11px;color:var(--t-body);line-height:1.5}
+.r-actions{width:100%;display:flex;flex-direction:column;gap:10px}
+.r-upload{
+  width:100%;padding:17px;border-radius:var(--r-lg);
+  background:var(--chrome-btn-dark);
+  color:#f0f2f8;font-size:14px;font-weight:700;
+  letter-spacing:0.5px;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 4px 20px rgba(60,80,120,0.18);
+  transition:all 0.25s;position:relative;overflow:hidden;
+}
+.r-upload:active{transform:scale(0.97)}
+.r-upload::after{
+  content:'';position:absolute;top:0;left:-120%;width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(100,170,240,0.06),transparent);
+  animation:chromeShine 4s ease-in-out infinite;
+}
+.r-btn-row{display:flex;gap:10px;width:100%}
+.r-btn-row .btn-glass{flex:1}
+.r-hook{
+  text-align:center;margin-top:18px;
+  font-size:11px;color:var(--t-muted);line-height:1.7;letter-spacing:0.3px;
+}
+.r-hook span{color:var(--accent-cyan);font-weight:700}
+
+/* === ANIMATIONS === */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scaleIn{from{transform:scale(0.92);opacity:0}to{transform:scale(1);opacity:1}}
+.a-fiu{animation:fadeInUp 0.5s cubic-bezier(.16,1,.3,1) both}
+.a-si{animation:scaleIn 0.45s cubic-bezier(.16,1,.3,1) both}
+.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}
+.d4{animation-delay:.4s}.d5{animation-delay:.5s}.d6{animation-delay:.6s}
+</style>
+</head>
+<body>
+<div class="noise-layer"></div>
+<div class="phone-frame" id="app">
+
+  <!-- ===== SPLASH ===== -->
+  <section class="screen active" id="splash">
+    <div class="splash-signal a-fiu">◉ SIGNAL DETECTED</div>
+    <div class="splash-hero a-si d1">
+      <img src="characters/6ccbd40e-9a87-45d0-866b-bc515d139aa1.png" alt="">
+    </div>
+    <h1 class="splash-title a-fiu d2">另一个我<br>正在另一个宇宙</h1>
+    <p class="splash-desc a-fiu d3">检测到另一个宇宙中的你<br>正在尝试与你建立连接…</p>
+    <p class="splash-hint a-fiu d4">你是否愿意回应这次跨宇宙信号？</p>
+    <div class="a-fiu d5">
+      <button class="btn-dark" onclick="goTo('mbtiSelect')">✦ 开始连接</button>
+    </div>
+    <div class="splash-brand a-fiu d6"><span>腾讯元宝</span> · MBTI 多元宇宙</div>
+  </section>
+
+  <!-- ===== MBTI SELECT ===== -->
+  <section class="screen" id="mbtiSelect">
+    <h2 class="screen-title a-fiu">选择你的人格坐标</h2>
+    <p class="screen-subtitle a-fiu d1">你的 MBTI 是在多元宇宙中的初始定位</p>
+    <div class="hero-strip a-fiu d2" id="heroRow"></div>
+    <div class="mbti-grid a-fiu d3" id="mbtiGrid"></div>
+    <div class="mbti-link a-fiu d4">
+      <button class="mbti-link-btn" onclick="goTo('miniQuiz')">不知道我的 MBTI？点此获取临时坐标 →</button>
+    </div>
+    <button class="btn-dark a-fiu d5" id="mbtiConfirmBtn" onclick="confirmMBTI()" disabled style="opacity:0.3">确认坐标，进入分流</button>
+  </section>
+
+  <!-- ===== MINI QUIZ ===== -->
+  <section class="screen" id="miniQuiz">
+    <button class="back-btn" onclick="goTo('mbtiSelect')">← 返回</button>
+    <h2 class="screen-title a-fiu">快速获取人格坐标</h2>
+    <p class="screen-subtitle a-fiu d1">回答 2 个小问题，为你匹配最近的 MBTI</p>
+    <div class="mini-bar a-fiu d2" id="miniBar"><span class="on"></span><span></span></div>
+    <div id="miniBox" class="a-fiu d3"></div>
+  </section>
+
+  <!-- ===== TEST ===== -->
+  <section class="screen" id="testQuestion">
+    <h2 class="screen-title a-fiu">宇宙分流测试</h2>
+    <div class="test-bar a-fiu d1" style="margin-top:14px">
+      <div class="bar-track"><div class="bar-fill" id="barFill" style="width:20%"></div></div>
+      <span class="bar-num" id="barNum">1/5</span>
+    </div>
+    <div id="qBox" style="width:100%;margin-top:20px"></div>
+  </section>
+
+  <!-- ===== LOADING ===== -->
+  <section class="screen" id="loading">
+    <div class="load-frames" id="loadFrames"></div>
+    <p class="load-text" id="loadText">正在读取人格坐标…</p>
+    <div class="load-dots"><span></span><span></span><span></span></div>
+    <div class="load-pct" id="loadPct">0%</div>
+  </section>
+
+  <!-- ===== RESULT ===== -->
+  <section class="screen" id="result">
+    <div id="rHead" class="a-fiu" style="text-align:center;width:100%"></div>
+    <div id="rBody" style="width:100%"></div>
+  </section>
+
+</div>
+
+<script>
+const CI={
+  visor:'characters/20a80454-3722-464e-bcb1-31a9828cc466.png',
+  vortex:'characters/398a5932-b9ed-440e-8e0c-d1796e0840ab.png',
+  puffs:'characters/47ed6f66-880f-4d9f-95ad-9122f52478eb.png',
+  silver:'characters/49d344d7-b77f-464d-ae76-b068b3d5e613.png',
+  collage:'characters/66d1152f-1bd3-41df-aef5-46cf43b7de0a.png',
+  pointing:'characters/1d58a405-6600-441c-8dff-f52fc8f8a7ad.png',
+  rainbow:'characters/719307bd-5911-4117-8b64-bb44bfa55f80.png',
+  cool:'characters/a49b5105-809e-4c42-850d-7bafbc579b0f.png',
+  builder:'characters/b0fde4e1-b86d-44f5-ab3a-744d52db3fd0.png',
+  mbti3:'characters/bc8e2eeb-0c32-4317-b492-e1437e74300d.png',
+  grid16:'characters/Clipboard_Screenshot_1781381484..png',
+};
+const MC={'INTJ':CI.silver,'INTP':CI.visor,'ENTJ':CI.builder,'ENTP':CI.vortex,'INFJ':CI.puffs,'INFP':CI.rainbow,'ENFJ':CI.cool,'ENFP':CI.pointing,'ISTJ':CI.silver,'ISFJ':CI.puffs,'ESTJ':CI.builder,'ESFJ':CI.cool,'ISTP':CI.visor,'ISFP':CI.rainbow,'ESTP':CI.pointing,'ESFP':CI.vortex};
+const MT=[{t:'INTJ',g:'分析家'},{t:'INTP',g:'分析家'},{t:'ENTJ',g:'分析家'},{t:'ENTP',g:'分析家'},{t:'INFJ',g:'外交家'},{t:'INFP',g:'外交家'},{t:'ENFJ',g:'外交家'},{t:'ENFP',g:'外交家'},{t:'ISTJ',g:'哨兵'},{t:'ISFJ',g:'哨兵'},{t:'ESTJ',g:'哨兵'},{t:'ESFJ',g:'哨兵'},{t:'ISTP',g:'探险家'},{t:'ISFP',g:'探险家'},{t:'ESTP',g:'探险家'},{t:'ESFP',g:'探险家'}];
+const U={
+  moonlight:{n:'月光花园',id:'灵魂园丁',ci:CI.puffs,tags:['内省型理想主义','温柔的叛逆者','诗意的守护者'],q:'你不需要被所有人理解，月光从不解释自己为什么发光。',tpl:'月光花园人像风格',e:'🌙'},
+  apocalypse:{n:'末日便利店',id:'末日守望者',ci:CI.visor,tags:['温暖的现实主义者','末日浪漫派','平凡英雄'],q:'在世界尽头，你依然在为下一个推门进来的人准备热咖啡。',tpl:'末日废土人像风格',e:'🏪'},
+  library:{n:'星际图书馆',id:'时空档案员',ci:CI.silver,tags:['永恒求知者','安静的探索者','知识的守夜人'],q:'每一本书都是一个宇宙，你读过的每一页都在某个地方真实存在着。',tpl:'星际学院人像风格',e:'📚'},
+  neon:{n:'霓虹竞技场',id:'光影挑战者',ci:CI.pointing,tags:['天生聚光体','不服输的玩家','规则改写者'],q:'规则是用来打破的，而你，天生就是来改写规则的人。',tpl:'赛博霓虹人像风格',e:'⚡'},
+  deepsea:{n:'深海实验室',id:'深渊发明家',ci:CI.visor,tags:['疯狂的理性派','深海造梦师','孤独的天才'],q:'最深的海底才有最奇特的生物，最孤独的地方才有最疯狂的发明。',tpl:'深海水下人像风格',e:'🔬'},
+  cloud:{n:'云端邮局',id:'梦境信使',ci:CI.rainbow,tags:['浪漫的连接者','天空漫步者','温柔的信差'],q:'你写给世界的每一封信，都在某个平行宇宙里被另一个人收到。',tpl:'云端天空人像风格',e:'☁️'},
+  mech:{n:'机械花园',id:'代码园丁',ci:CI.cool,tags:['理性浪漫派','数字自然主义者','有机建筑师'],q:'你用代码种花，用逻辑建造森林，最美的花园生长在秩序与混沌之间。',tpl:'机械赛博人像风格',e:'⚙️'},
+  ancient:{n:'东方古城',id:'时空旅人',ci:CI.builder,tags:['古典灵魂','现代隐士','文化穿越者'],q:'你活在当下，灵魂却总在千年前的某个黄昏里散步。',tpl:'古风国潮人像风格',e:'🏮'},
+  aurora:{n:'极光列车',id:'星际旅人',ci:CI.vortex,tags:['永远在路上的探索者','自由灵魂','极光追逐者'],q:'终点不重要，重要的是车窗外那道只为你亮起的极光。',tpl:'极光夜景人像风格',e:'🚂'},
+  carnival:{n:'永夜嘉年华',id:'暗夜表演者',ci:CI.pointing,tags:['暗夜的娱乐家','快乐制造机','神秘的表演者'],q:'你在永夜中起舞，把黑暗变成了最耀眼的舞台。',tpl:'嘉年华派对人像风格',e:'🎪'}
+};
+const QS=[
+  {cat:'精神状态',tx:'你最近的精神状态更像？',opts:[{i:'🌊',t:'内心平静如水，在沉思中寻找意义',s:{moonlight:3,library:2,ancient:1}},{i:'🔥',t:'充满干劲和好奇心，想尝试一切',s:{neon:3,aurora:2,carnival:1}},{i:'🌫️',t:'有点迷茫，像是在雾中行走',s:{deepsea:3,cloud:2,apocalypse:1}},{i:'⚡',t:'高效运转中，目标明确行动力强',s:{mech:3,neon:2,apocalypse:1}}]},
+  {cat:'理想生活',tx:'你最向往的生活场景是？',opts:[{i:'🌿',t:'在安静的花园里，与植物和书籍为伴',s:{moonlight:3,mech:2,ancient:1}},{i:'🏙️',t:'在繁华都市中，每天都有新的冒险',s:{neon:3,carnival:2,aurora:1}},{i:'🔭',t:'在未知的边界探索，发现别人没见过的东西',s:{library:3,deepsea:2,aurora:1}},{i:'🤝',t:'和重要的人在一起，做有意义的事',s:{cloud:3,apocalypse:2,ancient:1}}]},
+  {cat:'审美偏好',tx:'以下哪种视觉风格最吸引你？',opts:[{i:'💜',t:'紫色调 + 星空 + 梦幻光影',s:{moonlight:3,cloud:2,carnival:1}},{i:'💚',t:'深绿色 + 机械齿轮 + 蒸汽朋克',s:{mech:3,deepsea:2,library:1}},{i:'🧡',t:'暖橙色 + 复古霓虹 + 怀旧质感',s:{apocalypse:3,ancient:2,aurora:1}},{i:'💙',t:'冷蓝色 + 极简线条 + 未来感',s:{library:3,neon:2,mech:1}}]},
+  {cat:'图片类型',tx:'你最想生成什么类型的图片？',opts:[{i:'📸',t:'一张有故事感的人像写真',s:{moonlight:2,ancient:2,cloud:2}},{i:'🎨',t:'一幅充满想象力的奇幻插画',s:{library:3,deepsea:2,carnival:1}},{i:'🌌',t:'一个震撼的宇宙/自然场景',s:{aurora:3,library:2,mech:1}},{i:'🎭',t:'一组风格化的角色/化身',s:{neon:3,carnival:2,apocalypse:1}}]},
+  {cat:'宇宙同伴',tx:'你最想和谁一起进入平行宇宙？',opts:[{i:'🧘',t:'自己一个人，享受独处的自由',s:{moonlight:3,deepsea:2,library:1}},{i:'👯',t:'最好的朋友，一起冒险才有趣',s:{neon:2,carnival:3,aurora:1}},{i:'💕',t:'另一半/暗恋对象，分享浪漫',s:{cloud:3,moonlight:2,ancient:1}},{i:'🐾',t:'我的宠物，它们也需要看看宇宙',s:{apocalypse:3,mech:2,cloud:1}}]}
+];
+const MQ=[{tx:'周末早上醒来，你更倾向于？',opts:[{t:'🏠 在家享受独处时光，充电',v:'I'},{t:'📱 马上联系朋友，出去浪',v:'E'}]},{tx:'面对一个全新的项目，你会先？',opts:[{t:'📊 收集数据，用逻辑分析',v:'T'},{t:'💭 想象可能性，跟着感觉走',v:'F'}]}];
+const MD={'INTJ':'library','INTP':'deepsea','ENTJ':'neon','ENTP':'carnival','INFJ':'moonlight','INFP':'moonlight','ENFJ':'cloud','ENFP':'carnival','ISTJ':'ancient','ISFJ':'apocalypse','ESTJ':'mech','ESFJ':'cloud','ISTP':'deepsea','ISFP':'aurora','ESTP':'neon','ESFP':'carnival'};
+
+let S={mbti:null,mqs:0,mqa:[],ts:0,ta:[],res:null};
+
+function goTo(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const f=document.querySelector('.phone-frame');if(f)f.scrollTop=0;window.scrollTo(0,0);
+  ({mbtiSelect:initMB,miniQuiz:initMQ,testQuestion:renderQ,loading:startLoad,result:renderR})[id]?.();
+}
+
+let _mi=false;
+function initMB(){
+  if(_mi)return;_mi=true;
+  const hr=document.getElementById('heroRow');
+  ['INTJ','INTP','INFJ','INFP','ENTJ','ENFP'].forEach(t=>{
+    const c=document.createElement('div');c.className='hero-chip';
+    c.innerHTML=`<img src="${MC[t]}" alt=""><div class="chip-label">${t}</div>`;
+    c.onclick=()=>{document.querySelectorAll('.hero-chip').forEach(x=>x.classList.remove('selected'));c.classList.add('selected');document.querySelectorAll('.mbti-cell').forEach(x=>x.classList.toggle('selected',x.dataset.t===t));S.mbti=t;enableCfm()};
+    hr.appendChild(c);
+  });
+  const g=document.getElementById('mbtiGrid');
+  MT.forEach(m=>{
+    const b=document.createElement('button');b.className='mbti-cell';b.dataset.t=m.t;
+    b.innerHTML=`${m.t}<span class="cell-sub">${m.g}</span>`;
+    b.onclick=()=>{document.querySelectorAll('.mbti-cell').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');S.mbti=m.t;enableCfm()};
+    g.appendChild(b);
+  });
+}
+function enableCfm(){const b=document.getElementById('mbtiConfirmBtn');b.disabled=false;b.style.opacity='1'}
+function confirmMBTI(){if(!S.mbti)return;S.ts=0;S.ta=[];goTo('testQuestion')}
+
+function initMQ(){S.mqs=0;S.mqa=[];renderMQ()}
+function renderMQ(){
+  const q=MQ[S.mqs];
+  document.querySelectorAll('#miniBar span').forEach((d,i)=>{d.className='';if(i<S.mqs)d.classList.add('done');if(i===S.mqs)d.classList.add('on')});
+  document.getElementById('miniBox').innerHTML=`<p class="quiz-q">${q.tx}</p><div class="quiz-opts">${q.opts.map(o=>`<button class="quiz-opt" onclick="ansMQ('${o.v}',this)">${o.t}</button>`).join('')}</div>`;
+}
+function ansMQ(v,btn){
+  btn.classList.add('selected');S.mqa.push(v);
+  setTimeout(()=>{S.mqs++;if(S.mqs<MQ.length)renderMQ();else{const a=S.mqa;S.mbti=a.includes('I')?(a.includes('T')?'INTJ':'INFP'):(a.includes('T')?'ENTJ':'ENFP');S.ts=0;S.ta=[];goTo('testQuestion')}},280);
+}
+
+function renderQ(){
+  const q=QS[S.ts];
+  document.getElementById('barFill').style.width=((S.ts+1)/QS.length*100)+'%';
+  document.getElementById('barNum').textContent=`${S.ts+1}/${QS.length}`;
+  document.getElementById('qBox').innerHTML=`<p class="q-category">${q.cat}</p><p class="q-text">${q.tx}</p><div class="q-opts">${q.opts.map((o,i)=>`<button class="q-opt" onclick="ansQ(${i},this)"><span class="q-icon">${o.i}</span><span>${o.t}</span></button>`).join('')}</div>`;
+}
+function ansQ(i,btn){
+  btn.classList.add('selected');S.ta.push(QS[S.ts].opts[i].s);
+  setTimeout(()=>{S.ts++;S.ts<QS.length?renderQ():goTo('loading')},300);
+}
+
+function startLoad(){
+  const fr=document.getElementById('loadFrames');
+  [CI.silver,CI.rainbow,CI.pointing].forEach(s=>{const d=document.createElement('div');d.className='load-frame';d.innerHTML=`<img src="${s}" alt="">`;fr.appendChild(d)});
+  setTimeout(()=>document.querySelectorAll('.load-frame').forEach((f,i)=>setTimeout(()=>f.classList.add('lit'),i*450+250)),80);
+  const txts=['正在读取人格坐标…','分析精神状态中…','匹配理想生活频率…','检索适配宇宙…','生成平行身份…'];
+  let n=0;
+  const iv=setInterval(()=>{n++;const p=Math.min(Math.round(n/30*100),100);document.getElementById('loadPct').textContent=p+'%';document.getElementById('loadText').textContent=txts[Math.min(Math.floor(n/6),txts.length-1)];if(n>=30){clearInterval(iv);calcRes();setTimeout(()=>goTo('result'),450)}},120);
+}
+
+function calcRes(){
+  const sc={};Object.keys(U).forEach(k=>sc[k]=0);
+  S.ta.forEach(a=>Object.entries(a).forEach(([k,v])=>{if(sc[k]!==undefined)sc[k]+=v}));
+  const d=MD[S.mbti]||'moonlight';sc[d]=(sc[d]||0)+3;
+  const so=Object.entries(sc).sort((a,b)=>b[1]-a[1]);
+  S.res={m:so[0][0],h:so[1][0],c:so[so.length-1][0]};
+}
+
+function renderR(){
+  const r=S.res,m=U[r.m],h=U[r.h],c=U[r.c];
+  document.getElementById('rHead').innerHTML=`<div class="r-badge"><span>人格坐标</span><strong>${S.mbti}</strong></div>`;
+  document.getElementById('rBody').innerHTML=`
+    <div class="r-main a-fiu d1">
+      <img class="r-main-img" src="${m.ci}" alt="">
+      <div class="r-main-body">
+        <div class="r-label">✦ 你的主宇宙</div>
+        <div class="r-universe">${m.e} ${m.n}</div>
+        <div class="r-identity">「${m.id}」</div>
+        <div class="r-tags">${m.tags.map(t=>`<span class="r-tag">${t}</span>`).join('')}</div>
+        <div class="r-quote">${m.q}</div>
+      </div>
+    </div>
+    <div class="r-subs a-fiu d2">
+      <div class="r-sub"><img class="r-sub-img" src="${h.ci}" alt=""><div class="r-sub-label hl">🌑 隐藏面宇宙</div><div class="r-sub-name">${h.e} ${h.n}</div><div class="r-sub-id">${h.id}</div></div>
+      <div class="r-sub"><img class="r-sub-img" src="${c.ci}" alt=""><div class="r-sub-label cl">⚡ 反差宇宙</div><div class="r-sub-name">${c.e} ${c.n}</div><div class="r-sub-id">${c.id}</div></div>
+    </div>
+    <div class="r-tpl a-fiu d3"><div class="r-tpl-icon">🎨</div><div><h4>AI 创作模板推荐</h4><p>「${m.tpl}」已为你解锁，前往腾讯元宝即可使用</p></div></div>
+    <div class="silver-line"></div>
+    <div class="r-actions a-fiu d4">
+      <button class="r-upload" onclick="doUpload()">📷 上传照片，生成这个宇宙里的我</button>
+      <div class="r-btn-row"><button class="btn-glass" onclick="doShare()">📤 分享结果</button><button class="btn-glass" onclick="doRetest()">🔄 重新分流</button></div>
+    </div>
+    <div class="r-hook a-fiu d5">同样是一个 ${S.mbti}，为什么我们不在同一个宇宙？<br><span>#MBTI多元宇宙</span></div>`;
+}
+
+function doShare(){const t=`我在MBTI多元宇宙的人格坐标是 ${S.mbti}，主宇宙「${U[S.res.m].n}」，身份「${U[S.res.m].id}」！#MBTI多元宇宙`;navigator.share?navigator.share({title:'MBTI多元宇宙',text:t}).catch(()=>{}):navigator.clipboard.writeText(t).then(()=>alert('已复制到剪贴板！')).catch(()=>alert(t))}
+function doRetest(){S.ts=0;S.ta=[];goTo('testQuestion')}
+function doUpload(){alert('即将跳转至腾讯元宝 AI 创作栏目\n\n上传照片使用「'+U[S.res.m].tpl+'」模板，生成平行宇宙形象！')}
+initMB();
+</script>
+</body>
+</html>
